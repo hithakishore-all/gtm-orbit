@@ -1,3 +1,5 @@
+> **© 2026 Hitha Kishore. All rights reserved.** Shared for portfolio viewing only. No copying, reuse or derivative work without written permission. See [LICENSE](LICENSE).
+
 > **▶ Live demo:** https://hithakishore-all.github.io/gtm-orbit/ (runs in your browser, synthetic data)  
 > **🎬 Full walkthrough video:** https://www.loom.com/share/7c63280e62d94164bc1f6162bdc25c4c
 
@@ -488,4 +490,4 @@ console, and a pilot in shadow mode first.
 
 ## License
 
-[Apache 2.0](LICENSE). Fictional data included. Third-party names are used only to describe integrations.
+© 2026 Hitha Kishore. All rights reserved. This repository is shared for portfolio viewing only; no permission is granted to copy, modify, distribute or use it without written consent. See [LICENSE](LICENSE). Versions published before December 7, 2026 were released under Apache 2.0. Fictional data included. Third-party names are used only to describe integrations.
