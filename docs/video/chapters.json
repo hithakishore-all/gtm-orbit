@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0.0,
+  "title": "What's new in version 2",
+  "persona": "Title"
+ },
+ {
+  "t": 6.3,
+  "title": "One number starts the day",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 11.3,
+  "title": "Half the gap isn't covered",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 16.9,
+  "title": "Three deals can still close in time",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 23.6,
+  "title": "A renewal counts only its growth",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 30.3,
+  "title": "What isn't counted, and why",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 37.5,
+  "title": "The math is open",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 46.8,
+  "title": "A plan is a choice, not progress",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 58.4,
+  "title": "The gap leads to a missing person",
+  "persona": "Accounts"
+ },
+ {
+  "t": 69.7,
+  "title": "Every account, ranked and flagged",
+  "persona": "Accounts"
+ },
+ {
+  "t": 75.2,
+  "title": "Signals say why now",
+  "persona": "Accounts"
+ },
+ {
+  "t": 84.8,
+  "title": "Unknown stays unknown",
+  "persona": "Accounts"
+ },
+ {
+  "t": 94.6,
+  "title": "Four agents prepare the brief",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 107.7,
+  "title": "It catches its own mistake",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 115.4,
+  "title": "Every claim cites its evidence",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 121.5,
+  "title": "Alex decides. Nothing is sent.",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 128.1,
+  "title": "Every step is on the record",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 136.8,
+  "title": "It knows when to stop",
+  "persona": "Agents and approval"
+ },
+ {
+  "t": 148.3,
+  "title": "Good work doesn't move the number",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 158.1,
+  "title": "Then the buyer writes back",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 168.4,
+  "title": "Bad news shows up at once",
+  "persona": "Quota gap"
+ },
+ {
+  "t": 175.3,
+  "title": "Try it yourself",
+  "persona": "Closing"
+ }
+]

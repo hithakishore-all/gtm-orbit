@@ -199,6 +199,7 @@ html = html
   .replace('href="/" aria-label="GTM Orbit home"', 'href="./" aria-label="GTM Orbit home"')
   .replace('<script src="gap.js"></script>\n<script src="app.js"></script>', () =>
     [quotaEngine, shim, gap, app].map((s) => '<script>' + safe(s) + '</script>').join('\n'))
+  .replace('<div class="status"', '<a class="ghost" href="watch.html" style="text-decoration:none">Watch the video</a>\n  <div class="status"')
   .replace('<title>GTM Orbit</title>', '<title>GTM Orbit · Live demo</title>');
 
 if (/<script src=|href="styles\.css"/.test(html)) throw new Error('a script or stylesheet was not inlined');

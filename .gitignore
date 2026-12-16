@@ -5,3 +5,4 @@ node_modules/
 .DS_Store
 salesforce/export/
 snowflake/05_salesforce_sync.sql
+scripts/video/out/

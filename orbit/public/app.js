@@ -121,7 +121,7 @@ async function selectAccount(key) {
   const latest = S.runs.find((r) => r.ACCOUNT_KEY === key);
   if (S.job && S.job.key === key) { /* keep live run */ }
   else if (latest) { await showFlow(latest.FLOW_ID); }
-  else { S.flow = null; S.job = null; renderBriefIdle(); }
+  else { S.flow = null; S.job = null; S.flowEvents = []; renderBriefIdle(); }
   renderWorkspace();
   if (Gap.view === 'accounts') history.replaceState(null, '', '#' + key);
 }

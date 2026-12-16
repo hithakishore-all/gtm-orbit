@@ -8,6 +8,8 @@
   expected revenue.
 - Slack: `/orbit gap`.
 - Optional Postgres storage for quota data, plans and replies, with a limited app login (`npm run quota:setup`).
+- Version 2 walkthrough video with chapters (`watch.html`), next to the original version 1 video.
+- Fixed: switching accounts no longer shows the previous account's finished steps.
 - Added the missing `.gitignore` and `.env.example`, and corrected the download steps and license notices.
 
 ## 1.0.0 (2026-10-29)

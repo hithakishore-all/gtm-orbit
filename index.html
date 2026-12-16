@@ -311,6 +311,7 @@ dialog::backdrop { background: rgba(29, 43, 54, 0.4); }
     <button type="button" data-view="accounts">Accounts</button>
   </nav>
   <p class="promise">Every account has a next move. Orbit helps you find it.</p>
+  <a class="ghost" href="watch.html" style="text-decoration:none">Watch the video</a>
   <div class="status" id="status" aria-live="polite"></div>
   <button class="ghost" id="resetBtn" type="button">Reset demo runs</button>
 </header>
@@ -954,7 +955,7 @@ async function selectAccount(key) {
   const latest = S.runs.find((r) => r.ACCOUNT_KEY === key);
   if (S.job && S.job.key === key) { /* keep live run */ }
   else if (latest) { await showFlow(latest.FLOW_ID); }
-  else { S.flow = null; S.job = null; renderBriefIdle(); }
+  else { S.flow = null; S.job = null; S.flowEvents = []; renderBriefIdle(); }
   renderWorkspace();
   if (Gap.view === 'accounts') history.replaceState(null, '', '#' + key);
 }

@@ -1,11 +1,9 @@
 > **© 2026 Hitha Kishore. All rights reserved.** Shared for portfolio viewing only. No copying, reuse or derivative work without written permission. See [LICENSE](LICENSE).
 
 > **▶ Live demo:** https://hithakishore-all.github.io/gtm-orbit/ (runs in your browser, synthetic data)  
-> **🎬 Full walkthrough video:** https://www.loom.com/share/7c63280e62d94164bc1f6162bdc25c4c
+> **🎬 Demo videos:** [Version 2, Quota Gap (new)](https://hithakishore-all.github.io/gtm-orbit/watch.html) · [Version 1, the original (Loom)](https://www.loom.com/share/7c63280e62d94164bc1f6162bdc25c4c)
 
 # GTM Orbit
-
-![Demo](docs/gtm-orbit-demo.gif)
 
 **Every account has a next move. Orbit helps you find it.**
 
@@ -14,6 +12,19 @@ seller-ready outreach brief. Salesforce, call data and product signals come toge
 agents build the brief from one governed view: **Discover → Research → Compose → Validate**. Every claim in the
 brief cites its evidence, and the seller approves in a web console or in Slack. **Nothing is ever sent
 automatically.**
+
+## Demo videos
+
+| Version 2 · December 2026 · **new feature: Quota Gap** | Version 1 · October 2026 · the original |
+| --- | --- |
+| [![Version 2: $480K to go, 69 days left](docs/video/gtm-orbit-v2-poster.jpg)](https://hithakishore-all.github.io/gtm-orbit/watch.html) | [![Version 1: a ranked account becomes a cited brief](docs/gtm-orbit-demo.gif)](https://www.loom.com/share/7c63280e62d94164bc1f6162bdc25c4c) |
+| [▶ Watch version 2](https://hithakishore-all.github.io/gtm-orbit/watch.html) (3 minutes, captioned, with chapters). Starts with the quota gap, then goes through every part of the product. | [▶ Watch version 1 on Loom](https://www.loom.com/share/7c63280e62d94164bc1f6162bdc25c4c). Ranked account to approved brief, in the web console and Slack. |
+
+**Why Quota Gap, and why now.** Quarter-end reviews start with one question: what is left, and where will it come from? The
+answer is split between a dashboard that knows the gap and a CRM that knows the deals. Meanwhile
+[48% of account executives reach annual quota](https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics) (Bridge Group, 2026)
+and [36% of deals slip past their close date](https://www.ebsta.com/exclusive/why-deal-slippage-growth-killer) (Ebsta and Pavilion, 2025).
+Version 2 puts the gap, the deals and the buyer's reply on one screen, while there is still time to act.
 
 It comes as two front ends on one engine:
 
@@ -467,7 +478,8 @@ gtm-orbit/
 ├── snowflake/                SQL, run in numeric order (see SETUP_SNOWFLAKE.md)
 │   └── seed/                 the same seed data as CSV
 ├── salesforce/               import files for the 10 demo accounts
-├── scripts/                  seeding, export and build helpers
+├── watch.html                demo videos page (versions 1 and 2)
+├── scripts/                  seeding, export, build and video-recording helpers
 └── data/                     generate_data.py (accounts) and generate_quota.py (quota)
 ```
 
