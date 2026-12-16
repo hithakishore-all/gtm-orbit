@@ -7,6 +7,10 @@
 
 **Every account has a next move. Orbit helps you find it.**
 
+[![Version 2 walkthrough: the quota gap, an agent catching its own mistake, and a buyer's reply widening the gap](docs/video/gtm-orbit-v2-preview.gif)](https://hithakishore-all.github.io/gtm-orbit/watch.html)
+
+**[▶ Watch the full version 2 walkthrough](https://hithakishore-all.github.io/gtm-orbit/watch.html)** (3 minutes, captioned, 22 chapters)
+
 GTM Orbit is an account intelligence and AI workflow workspace for sellers. It turns a ranked account into a
 seller-ready outreach brief. Salesforce, call data and product signals come together in Snowflake. Four bounded
 agents build the brief from one governed view: **Discover → Research → Compose → Validate**. Every claim in the
