@@ -45,7 +45,8 @@ async function start(engine) {
     const v = (verb || 'queue').toLowerCase();
     if (v === 'help') return say(ui.helpMessage());
     if (v === 'queue' || v === 'today') return client.chat.postMessage({ channel, ...ui.queueMessage((await store.queue()).slice(0, 10)) });
-    if (v === 'reset') { await store.reset(); return say('Demo runs cleared. Type `/orbit` to start again.'); }
+    if (v === 'gap' || v === 'quota') return client.chat.postMessage({ channel, ...ui.gapMessage(await engine.quota.view()) });
+    if (v === 'reset') { await store.reset(); await engine.quota.reset(); return say('Demo runs cleared. Type `/orbit` to start again.'); }
     const acct = await engine.resolveAccount(['account', 'contacts', 'brief'].includes(v) ? arg : text);
     if (!acct) return say(`I couldn't find an account matching "${arg || text}". Try \`/orbit\` to see the queue.`);
     if (v === 'contacts') return client.chat.postMessage({ channel, ...ui.contactsMessage(await engine.buyingGroup(acct.ACCOUNT_KEY)) });

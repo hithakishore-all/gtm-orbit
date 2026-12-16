@@ -32,20 +32,21 @@ It comes as two front ends on one engine:
 1. [Why this exists](#why-this-exists)
 2. [Try it in 2 minutes (no accounts needed)](#try-it-in-2-minutes-no-accounts-needed)
 3. [Three ways to run it](#three-ways-to-run-it)
-4. [Using the web console](#using-the-web-console)
-5. [Using the Slack bot](#using-the-slack-bot)
-6. [The 10 demo accounts](#the-10-demo-accounts)
-7. [How it works](#how-it-works)
-8. [Beyond the prototype](#beyond-the-prototype)
-9. [Full setup: live Salesforce, Snowflake and Slack](#full-setup-live-salesforce-snowflake-and-slack)
-10. [Configuration reference](#configuration-reference)
-11. [HTTP API](#http-api)
-12. [Testing](#testing)
-13. [Project layout](#project-layout)
-14. [Security and data handling](#security-and-data-handling)
-15. [Troubleshooting](#troubleshooting)
-16. [FAQ and limitations](#faq-and-limitations)
-17. [License](#license)
+4. [Quota gap: what is left to close](#quota-gap-what-is-left-to-close)
+5. [Using the web console](#using-the-web-console)
+6. [Using the Slack bot](#using-the-slack-bot)
+7. [The 10 demo accounts](#the-10-demo-accounts)
+8. [How it works](#how-it-works)
+9. [Beyond the prototype](#beyond-the-prototype)
+10. [Full setup: live Salesforce, Snowflake and Slack](#full-setup-live-salesforce-snowflake-and-slack)
+11. [Configuration reference](#configuration-reference)
+12. [HTTP API](#http-api)
+13. [Testing](#testing)
+14. [Project layout](#project-layout)
+15. [Security and data handling](#security-and-data-handling)
+16. [Troubleshooting](#troubleshooting)
+17. [FAQ and limitations](#faq-and-limitations)
+18. [License](#license)
 
 ---
 
@@ -78,30 +79,24 @@ not more AI. It is context a seller can trust, delivered where they work, with t
 Offline mode replays a snapshot of the real data and agent runs. You need **Node.js 18.18 or newer**
 ([download](https://nodejs.org/)) and nothing else.
 
-**1. Download.** GTM Orbit lives in the `GTM_Orbit` folder of this repository. Pick one:
+**1. Download.**
 
 ```bash
-# Option A: just this folder (smallest download)
-git clone --filter=blob:none --sparse https://github.com/hithakishore-all/ai-product-leadership-portfolio.git
-cd ai-product-leadership-portfolio
-git sparse-checkout set GTM_Orbit
-
-# Option B: the whole repository
-git clone https://github.com/hithakishore-all/ai-product-leadership-portfolio.git
-cd ai-product-leadership-portfolio
+git clone https://github.com/hithakishore-all/gtm-orbit.git
 ```
 
-No git? On the repository page click **Code → Download ZIP**, unzip it, and open the `GTM_Orbit` folder.
+No git? On the repository page click **Code → Download ZIP** and unzip it.
 
 **2. Install and run.**
 
 ```bash
-cd GTM_Orbit/orbit
+cd gtm-orbit/orbit
 npm ci            # installs the exact tested versions (npm install also works)
 npm run offline
 ```
 
-**3. Open http://localhost:3030.** Pick **Northstar Field Services** and click **Prepare outreach brief**.
+**3. Open http://localhost:3030.** You start on the **Quota gap**: $480K to go, 69 days left. Click **Accounts**, pick
+**Northstar Field Services** and click **Prepare outreach brief**.
 Watch Validate catch an unsupported claim and send it back, then edit the draft, approve it, and scroll to the
 audit trail. Press `Ctrl + C` in the terminal to stop.
 
@@ -133,7 +128,42 @@ In every mode the server prints what it is doing:
 
 ---
 
+## Quota gap: what is left to close
+
+Orbit opens on the one number a seller is measured on, then shows what can close it:
+
+**Gap → today's accounts → missing people → approved outreach → buyer's reply**
+
+![Quota gap: $480K to go, with the three open deals that count](docs/screenshots/06-quota-gap.png)
+
+**The rule: good news never adds money, and bad news can take it away.**
+
+| What happens | What it does to the numbers |
+| --- | --- |
+| A deal closes in the CRM | The gap shrinks. Nothing else shrinks it. |
+| You save a plan, approve a brief or log a positive reply | Nothing. It is recorded, and the number stays put. |
+| The buyer says no, or not this quarter | The deal leaves your expected revenue, and the uncovered part grows. |
+| A renewal is open | Only its growth counts. Harborline renews $480K of existing revenue and adds $40K, so $40K counts. |
+| A deal closes next quarter | Listed under **Not counted this quarter**, never added. |
+| An account has no open deal | Shown as *Unknown*, never as zero. |
+
+In the demo, Alex Rivera has closed $120K of $600K. Three open deals could add $565K, and at the stage rates they are
+worth about $237K, so $243K of the gap has nothing behind it yet.
+
+**Try it:** prepare and approve a brief for Brightwater, click **Log reply**, paste "We don't have budget this quarter"
+and choose **Not this quarter**. The uncovered part grows from $243K to $413K, and the deal drops out of your plan.
+
+![After a "not this quarter" reply, more of the gap is uncovered](docs/screenshots/07-quota-gap-reply.png)
+
+**What is simulated:** the quota and deals are fictional, and the stage rates are illustrative placeholders, not measured
+win rates. The seller chooses what a reply means; Orbit doesn't interpret it. Quota data is offline by default, or on
+Postgres ([setup](docs/SETUP_POSTGRES.md)).
+
+---
+
 ## Using the web console
+
+**Quota gap** and **Accounts** in the header switch between the two screens. This section covers **Accounts**.
 
 The console is a three-column workspace.
 
@@ -168,6 +198,7 @@ Type these in any channel the bot can post in (see [Slack setup](docs/SETUP_SLAC
 | Command | What it does |
 | --- | --- |
 | `/orbit` or `/orbit queue` | Today's ranked accounts with **Prepare brief**, **Contacts** and **Defer** buttons |
+| `/orbit gap` | What is left to close, the deals that count and the next move on each |
 | `/orbit account <name>` | Account summary: score, freshness and version, growth vector, rationale, latest cited signals, buying-group coverage |
 | `/orbit contacts <name>` | Discover missing contacts: permitted, blocked (and why) and missing roles |
 | `/orbit brief <name>` | Runs Discover → Research → Compose → Validate, streaming progress into one message |
@@ -302,7 +333,7 @@ Live mode runs against your own Snowflake database. Salesforce and Slack are opt
 **Run it**
 
 ```bash
-cd GTM_Orbit
+cd gtm-orbit
 cp .env.example .env        # then fill in SNOWFLAKE_ACCOUNT (and Slack tokens if you set up Slack)
 cd orbit
 npm ci
@@ -316,17 +347,19 @@ which guide step fixes it, then exits. You can always fall back to `npm run offl
 
 ## Configuration reference
 
-All settings live in `GTM_Orbit/.env` (copy `.env.example`). Never commit `.env`; it is git-ignored.
+All settings live in `gtm-orbit/.env` (copy `.env.example`). Never commit `.env`; it is git-ignored.
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `SNOWFLAKE_ACCOUNT` | Live mode | — | Account identifier, e.g. `ABCDEFG-XY12345` (Snowsight → your name → Account → Copy account identifier) |
 | `SNOWFLAKE_BOT_USER` | No | `GTM_SLACK_BOT` | Service user created by `snowflake/08_slack_bot.sql` |
-| `SNOWFLAKE_PRIVATE_KEY_FILE` | No | `.keys/gtm_slack_bot.p8` | Path to the service user's private key, relative to `GTM_Orbit/` |
+| `SNOWFLAKE_PRIVATE_KEY_FILE` | No | `.keys/gtm_slack_bot.p8` | Path to the service user's private key, relative to `gtm-orbit/` |
 | `SLACK_BOT_TOKEN` | For Slack | — | Bot User OAuth Token, starts with `xoxb-` |
 | `SLACK_APP_TOKEN` | For Slack | — | App-level token with `connections:write`, starts with `xapp-` |
 | `ORBIT_PORT` | No | `3030` | Web console port |
 | `ORBIT_HOST` | No | `127.0.0.1` | Interface to listen on. The console has no login, so keep it local. |
+| `QUOTA_DATABASE_URL` | No | — | Postgres connection for Quota Gap, as the limited `orbit_quota_app` login. Empty means offline quota data. |
+| `QUOTA_ADMIN_DATABASE_URL` | Setup only | — | Owner connection, used only by `npm run quota:setup` |
 | `ORBIT_MOCK` | No | — | `1` forces offline mode (same as `npm run offline`) |
 
 Settings inside Snowflake (`GTM_DEMO.APP.AGENT_CONFIG` and `DEMO_CONFIG`):
@@ -354,6 +387,10 @@ The web console uses a small JSON API that you can also call directly (for scrip
 | `GET /api/health` | `{ ok, data, slack, startedAt }`. 200 once ready. |
 | `GET /api/status` | Data mode (`live`/`offline`), Slack state, agent mode |
 | `GET /api/queue` | Ranked accounts |
+| `GET /api/quota` | The gap, the deals that count, what is excluded and why, the saved plan |
+| `POST /api/quota/plan` | Body `{ deal_ids[] }`. Saves a plan. 400 if a deal can't close this quarter. |
+| `POST /api/quota/replies` | Body `{ account, outcome, text }`, where `outcome` is `forward`, `later` or `no` |
+| `GET /api/quota/events` | Plans and replies since the last reset |
 | `GET /api/accounts/:key` | Full governed context for one account (404 if unknown) |
 | `GET /api/accounts/:key/buying-group` | Permitted, blocked and missing roles |
 | `POST /api/accounts/:key/defer` | Body `{ reason? }`. Logs a deferral. |
@@ -379,7 +416,7 @@ curl -s -X POST localhost:3030/api/runs -H 'content-type: application/json' -d '
 ## Testing
 
 ```bash
-cd GTM_Orbit/orbit
+cd gtm-orbit/orbit
 npm test
 ```
 
@@ -387,6 +424,9 @@ The smoke test starts the real server in offline mode on a free port and walks t
 API: health, queue, buying group, a full brief where Validate rejects then passes, edit, approve, no double
 approval, the no-permitted-contact stop, bad-input errors, and reset. It needs no accounts and takes about
 10 seconds.
+
+`test/quota.test.js` checks every counting rule, the Slack card and the quota API. `test/postgres.test.js` is skipped unless
+`TEST_DATABASE_URL` points at a **throwaway** Postgres database, because it drops and recreates the `quota_gap` schema.
 
 To check live mode, run `npm start`, open the console, and run Northstar. Then compare with Snowflake:
 
@@ -399,13 +439,14 @@ SELECT * FROM GTM_DEMO.APP.FLOW_TRACE_V ORDER BY TS DESC LIMIT 50;
 ## Project layout
 
 ```
-GTM_Orbit/
+gtm-orbit/
 ├── README.md                 you are here
 ├── .env.example              settings template (copy to .env)
 ├── docs/
 │   ├── ARCHITECTURE.md       data model, views, procedures, flow states, events
 │   ├── SETUP_SALESFORCE.md   load the demo accounts into Salesforce (optional)
 │   ├── SETUP_SNOWFLAKE.md    database, data, agents, service user, live model
+│   ├── SETUP_POSTGRES.md     keep quota data, plans and replies in Postgres (optional)
 │   ├── SETUP_SLACK.md        Slack app from manifest, tokens, first commands
 │   ├── TROUBLESHOOTING.md    symptoms and fixes
 │   └── screenshots/
@@ -414,17 +455,20 @@ GTM_Orbit/
 │   ├── lib/engine.js         shared engine: account lookup, buying group, runs
 │   ├── lib/snowflake-store.js  live data (key-pair login, role GTM_APP_RW)
 │   ├── lib/mock-store.js     offline data (replays mock/fixtures.json)
+│   ├── lib/quota.js          Quota Gap rules (shared by server, Slack and demo)
+│   ├── lib/quota-store.js    quota data: offline file or Postgres
 │   ├── lib/slack.js          /orbit command, mentions, buttons, modals
 │   ├── lib/slack-blocks.js   Slack message layouts
 │   ├── public/               web console (HTML, CSS, JS; no build step)
-│   ├── mock/fixtures.json    offline snapshot
+│   ├── mock/                 offline snapshot (fixtures.json) and quota data (quota.json)
 │   ├── slack-manifest.yml    Slack app definition
-│   └── test/smoke.test.js    end-to-end test
+│   └── test/                 end-to-end, quota and Postgres tests
+├── postgres/                 Quota Gap schema, views, seed, app login, checks
 ├── snowflake/                SQL, run in numeric order (see SETUP_SNOWFLAKE.md)
 │   └── seed/                 the same seed data as CSV
 ├── salesforce/               import files for the 10 demo accounts
 ├── scripts/                  seeding, export and build helpers
-└── data/generate_data.py     regenerates every seed file
+└── data/                     generate_data.py (accounts) and generate_quota.py (quota)
 ```
 
 ---
@@ -481,6 +525,10 @@ console, and a pilot in shadow mode first.
 
 **Known limitations**
 
+- Quota Gap covers one seller and one quarter. Stage rates are illustrative, and a logged reply applies to every open deal
+  at that account.
+- `/orbit gap` is covered by tests but hasn't been run in a live Slack workspace.
+- Saving a plan and logging a reply are web only.
 - Owner mapping is simplified: the first Slack user to use Orbit becomes the owner of all demo accounts.
 - Offline runs are kept in memory and cleared on restart.
 - Live mode polls Snowflake for progress about once a second while a run is active.

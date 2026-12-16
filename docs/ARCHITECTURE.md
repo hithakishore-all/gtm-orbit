@@ -185,6 +185,29 @@ procedure calls `AI_COMPLETE` and asks for JSON.
 | `ae.recommendation.deferred` | `user:<id>` | Seller deferred the account |
 | `flow.failed` | `system:flow` | Run could not start (for example, unknown account) |
 
+## Quota Gap
+
+`orbit/lib/quota.js` is one pure function, `compute(input, ctx)`. `input` is the quota, closed deals and open deals.
+`ctx` is Orbit's queue, recent brief runs and logged events. The server, the Slack card and the browser demo run the same file.
+
+| Number | Rule |
+| --- | --- |
+| `gap` | quota − new revenue closed between the quarter's start and today |
+| `new_revenue` | deal amount − existing revenue being renewed, never below zero |
+| `expected` | `new_revenue` × the stage rate; zero after a `no` or `later` reply |
+| `uncovered` | gap − expected, never below zero |
+
+A deal counts only if it closes between today and the quarter's end, isn't lost, and has a stage with a known rate. Others go
+to `excluded` with a reason. Accounts with no deal go to `unknown`, without an amount.
+
+| Table (`quota_gap` schema) | App login can |
+| --- | --- |
+| `config`, `closed_deal`, `open_deal` | Read |
+| `event` (`plan`, `reply`, `reset`) | Read and add; never edit or delete |
+
+`quota-store.js` picks Postgres when `QUOTA_DATABASE_URL` is set, and the offline file otherwise. This is separate from the
+account store, so quota data can live in Postgres while accounts stay offline.
+
 ## Security model
 
 | Control | Implementation |

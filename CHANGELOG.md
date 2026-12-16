@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (2026-12-16)
+
+- **Quota gap**, the new opening screen: what is left to close, the open deals that count, who is missing, the outreach
+  brief and the buyer's reply.
+- Save a plan and log buyer replies. Only closed deals shrink the gap; a "no" or "not this quarter" takes the deal out of
+  expected revenue.
+- Slack: `/orbit gap`.
+- Optional Postgres storage for quota data, plans and replies, with a limited app login (`npm run quota:setup`).
+- Added the missing `.gitignore` and `.env.example`, and corrected the download steps and license notices.
+
 ## 1.0.0 (2026-10-29)
 
 First public release.

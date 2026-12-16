@@ -40,6 +40,25 @@ function queueMessage(rows) {
   return { text: "GTM Orbit · today's accounts", blocks };
 }
 
+// Quota gap: /orbit gap
+const usd = (n) => '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K';
+function gapMessage(q) {
+  const blocks = [
+    md(`:dart: *${q.gap ? `${usd(q.gap)} to go, ${q.days_left} days left` : 'Quota reached'}* · ${esc(q.seller)}, ${esc(q.quarter)}\n` +
+      `Closed ${usd(q.closed)} of ${usd(q.quota)}. Open deals are expected to bring ${usd(q.expected)}, so *${usd(q.uncovered)} has nothing behind it yet*.`),
+    divider,
+  ];
+  for (const r of q.working) {
+    blocks.push(md(`*${esc(r.account)}* · ${usd(r.new_revenue)} new revenue · closes ${r.close_date}\n${esc(r.next_move.text)}`));
+    if (r.reply) blocks.push(ctx(`Buyer's reply (${esc(r.reply.label)}): _${esc(r.reply.text).slice(0, 300)}_`));
+    blocks.push({ type: 'actions', elements: [
+      btn('Prepare brief', 'accept_account', r.account_key, r.missing_roles.length || r.rate === 0 ? undefined : 'primary'),
+      btn('Contacts', 'show_contacts', r.account_key)] });
+  }
+  blocks.push(ctx('Only closed deals shrink the gap. Renewals count for their growth only. Stage rates are illustrative. Log replies and plans in the web console.'));
+  return { text: `GTM Orbit · ${usd(q.gap)} to go`, blocks };
+}
+
 // 2. Live progress while the Flow runs
 const STEPS = [
   ['context', 'Load governed context', 'Snowflake · ACCOUNT_CONTEXT_V'],
@@ -208,9 +227,9 @@ function contactsMessage(bg) {
 function helpMessage() {
   return { text: 'GTM Orbit help', blocks: [
     md(':ringed_planet: *GTM Orbit* · _Every account has a next move. Orbit helps you find it._'),
-    md('`/orbit` or `/orbit queue` · today\'s ranked accounts\n`/orbit account <name>` · ask about an account\n`/orbit contacts <name>` · discover missing contacts\n`/orbit brief <name>` · get an outreach brief (Discover → Research → Compose → Validate → Human approval)\n`/orbit reset` · clear demo runs\nYou can also mention me: _@GTM Orbit brief Northstar_'),
+    md('`/orbit` or `/orbit queue` · today\'s ranked accounts\n`/orbit gap` · what is left to close, and the deals that count\n`/orbit account <name>` · ask about an account\n`/orbit contacts <name>` · discover missing contacts\n`/orbit brief <name>` · get an outreach brief (Discover → Research → Compose → Validate → Human approval)\n`/orbit reset` · clear demo runs\nYou can also mention me: _@GTM Orbit brief Northstar_'),
   ] };
 }
 
 const ctx_ = ctx;
-module.exports = { queueMessage, progressMessage, reviewMessage, traceMessage, editModal, rejectModal, accountMessage, contactsMessage, helpMessage };
+module.exports = { gapMessage, queueMessage, progressMessage, reviewMessage, traceMessage, editModal, rejectModal, accountMessage, contactsMessage, helpMessage };

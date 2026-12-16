@@ -15,6 +15,9 @@ const fixtures = JSON.parse(read('orbit/mock/fixtures.json'));
 let html = read('orbit/public/index.html');
 const css = read('orbit/public/styles.css');
 const app = read('orbit/public/app.js');
+const gap = read('orbit/public/gap.js');
+const quotaEngine = read('orbit/lib/quota.js');     // the same engine file the server uses
+const quotaData = JSON.parse(read('orbit/mock/quota.json'));
 
 // Same logic as mock-store.js + engine.js + server.js routes, adapted for the browser.
 const shim = `
@@ -138,12 +141,20 @@ const shim = `
       contacts: contacts, permitted: contacts.filter(function (c) { return c.permitted; }), blocked: blocked, missing: missing };
   }
 
+  var QD = ${JSON.stringify(quotaData)}, quotaEvents = [];
+  function quotaView() { return self.OrbitQuota.compute(QD, { queue: store.queue(), flows: store.recentFlows(), events: quotaEvents }); }
+  function quotaAdd(e) { quotaEvents.push(Object.assign({}, e, { actor: USER, ts: new Date().toISOString() })); return quotaView(); }
+
   function route(method, p, body) {
     var m;
+    if (p === '/api/quota') return quotaView();
+    if (p === '/api/quota/plan' && method === 'POST') return quotaAdd(self.OrbitQuota.checkPlan(quotaView(), body));
+    if (p === '/api/quota/replies' && method === 'POST') return quotaAdd(self.OrbitQuota.checkReply(quotaView(), body));
+    if (p === '/api/quota/events') return clone(quotaEvents);
     if (p === '/api/health') return { ok: true, data: 'offline' };
     if (p === '/api/status') return { data: 'offline', slack: 'off', slackError: null, agents: 'scripted', port: null, account: null, demo: true };
     if (p === '/api/queue') return store.queue();
-    if (p === '/api/reset' && method === 'POST') { store.reset(); return { ok: true }; }
+    if (p === '/api/reset' && method === 'POST') { store.reset(); quotaEvents = []; return { ok: true }; }
     if (p === '/api/runs' && method === 'POST') {
       if (!body || !body.account) throw Object.assign(new Error('account is required'), { status: 400 });
       return { jobId: startRun(body.account).jobId };
@@ -184,10 +195,12 @@ const shim = `
 `;
 
 html = html
-  .replace('<link rel="stylesheet" href="styles.css">', '<style>\n' + css + '\n</style>')
+  .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + css + '\n</style>')
   .replace('href="/" aria-label="GTM Orbit home"', 'href="./" aria-label="GTM Orbit home"')
-  .replace('<script src="app.js"></script>', '<script>' + safe(shim) + '</script>\n<script>' + safe(app) + '</script>')
+  .replace('<script src="gap.js"></script>\n<script src="app.js"></script>', () =>
+    [quotaEngine, shim, gap, app].map((s) => '<script>' + safe(s) + '</script>').join('\n'))
   .replace('<title>GTM Orbit</title>', '<title>GTM Orbit · Live demo</title>');
 
+if (/<script src=|href="styles\.css"/.test(html)) throw new Error('a script or stylesheet was not inlined');
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('wrote index.html (' + Math.round(html.length / 1024) + ' KB)');

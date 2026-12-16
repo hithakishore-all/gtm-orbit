@@ -63,4 +63,18 @@ async function jobState(jobId) {
   return { ...job, events, flow };
 }
 
-module.exports = { store, resolveAccount, buyingGroup, startRun, jobState, ROLE_HINTS };
+// Quota Gap: joins quota inputs with Orbit's own queue, briefs and logged replies.
+const quotaEngine = require('./quota');
+const quotaStore = require('./quota-store');
+const quota = {
+  store: quotaStore,
+  async view() {
+    const [input, events, queue, flows] = await Promise.all([quotaStore.input(), quotaStore.events(), store.queue(), store.recentFlows()]);
+    return quotaEngine.compute(input, { queue, flows, events });
+  },
+  async savePlan(body, actor) { await quotaStore.add(quotaEngine.checkPlan(await quota.view(), body), actor); return quota.view(); },
+  async logReply(body, actor) { await quotaStore.add(quotaEngine.checkReply(await quota.view(), body), actor); return quota.view(); },
+  reset: () => quotaStore.reset(),
+};
+
+module.exports = { quota, store, resolveAccount, buyingGroup, startRun, jobState, ROLE_HINTS };

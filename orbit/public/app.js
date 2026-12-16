@@ -123,7 +123,7 @@ async function selectAccount(key) {
   else if (latest) { await showFlow(latest.FLOW_ID); }
   else { S.flow = null; S.job = null; renderBriefIdle(); }
   renderWorkspace();
-  history.replaceState(null, '', '#' + key);
+  if (Gap.view === 'accounts') history.replaceState(null, '', '#' + key);
 }
 
 function renderWorkspace() {
@@ -325,6 +325,7 @@ function renderTrail(rows, flowId) {
 document.addEventListener('click', async (e) => {
   const t = e.target.closest('button'); if (!t) return;
   try {
+    if (await Gap.onClick(t)) return;
     if (t.classList.contains('qitem')) return selectAccount(t.dataset.key);
     if (t.dataset.tab) { S.tab = t.dataset.tab; return renderWorkspace(); }
     if (t.id === 'runBtn') return runBrief();
@@ -339,7 +340,7 @@ document.addEventListener('click', async (e) => {
     }
     if (t.id === 'resetBtn') {
       await api('/api/reset', { method: 'POST' }); S.flow = null; S.job = null; S.trailFlow = null; S.flowEvents = [];
-      await loadRuns(); renderTrail([]); renderBriefIdle(); renderWorkspace(); return toast('Demo runs cleared.');
+      await loadRuns(); renderTrail([]); renderBriefIdle(); renderWorkspace(); await Gap.load(); return toast('Demo runs, plan and replies cleared.');
     }
   } catch (err) { toast(err.message); }
 });
@@ -357,9 +358,13 @@ $('#rejectDialog').addEventListener('close', () => {
     S.queue = await api('/api/queue');
     renderQueue();
     await loadRuns();
-    const start = location.hash.slice(1) || (S.queue[0] && S.queue[0].ACCOUNT_KEY);
+    const hash = location.hash.slice(1);
+    const linked = S.queue.some((r) => r.ACCOUNT_KEY === hash);
+    Gap.show(linked ? 'accounts' : 'gap');
+    await Gap.load();
+    const start = linked ? hash : S.queue[0] && S.queue[0].ACCOUNT_KEY;
     if (start) await selectAccount(start);
   } catch (err) {
-    $('#workspace').innerHTML = `<div class="empty">Orbit could not load data: ${esc(err.message)}. Check the terminal where Orbit is running.</div>`;
+    $('#gapView').innerHTML = $('#workspace').innerHTML = `<div class="empty">Orbit could not load data: ${esc(err.message)}. Check the terminal where Orbit is running.</div>`;
   }
 })();

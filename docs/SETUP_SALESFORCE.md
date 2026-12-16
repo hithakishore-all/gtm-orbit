@@ -35,7 +35,7 @@ A browser window opens. Sign in to the org and allow access.
 
 ## Step 3: Create the records
 
-From `GTM_Orbit/`:
+From `gtm-orbit/`:
 
 ```bash
 sf apex run --file scripts/seed_salesforce.apex --target-org gtm-demo

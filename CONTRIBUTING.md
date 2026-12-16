@@ -5,7 +5,7 @@ Thanks for taking a look. Issues and pull requests are welcome.
 ## Development setup
 
 ```bash
-cd GTM_Orbit/orbit
+cd gtm-orbit/orbit
 npm ci
 npm run offline      # http://localhost:3030, no accounts needed
 npm test             # end-to-end smoke test, about 10 seconds

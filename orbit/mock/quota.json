@@ -1,0 +1,148 @@
+{
+ "generated_by": "data/generate_quota.py",
+ "config": {
+  "as_of": "2026-10-23",
+  "quarter": "Q4 2026",
+  "quarter_start": "2026-10-01",
+  "quarter_end": "2026-12-31",
+  "seller": "Alex Rivera",
+  "currency": "USD",
+  "quota": 600000,
+  "stage_rates": {
+   "Prospecting": 0.05,
+   "Qualification": 0.2,
+   "Needs Analysis": 0.3,
+   "Proposal/Price Quote": 0.5,
+   "Negotiation/Review": 0.75
+  },
+  "stage_rates_note": "Illustrative placeholders, not measured win rates."
+ },
+ "closed": [
+  {
+   "id": "CW-Q4-01",
+   "account_key": null,
+   "account": "Pemberton Freight",
+   "name": "Pemberton - Dispatch Starter",
+   "amount": 75000,
+   "new_revenue": 75000,
+   "close_date": "2026-10-09",
+   "ref_id": "SF-OPP-DEMO-CW-Q4-01"
+  },
+  {
+   "id": "CW-Q4-02",
+   "account_key": null,
+   "account": "Alder Point Foods",
+   "name": "Alder Point - Seat Expansion",
+   "amount": 45000,
+   "new_revenue": 45000,
+   "close_date": "2026-10-20",
+   "ref_id": "SF-OPP-DEMO-CW-Q4-02"
+  }
+ ],
+ "deals": [
+  {
+   "id": "GTM-0001-1",
+   "account_key": "GTM-0001",
+   "account": "Northstar Field Services",
+   "name": "Northstar - Regional Scheduling Expansion",
+   "stage": "Qualification",
+   "amount": 185000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2026-12-15",
+   "next_step": "Confirm technical evaluator; scope dispatch integration",
+   "ref_id": "SF-OPP-006jV000002P58EQAS"
+  },
+  {
+   "id": "GTM-0002-1",
+   "account_key": "GTM-0002",
+   "account": "Juniper Ridge Health",
+   "name": "Juniper Ridge - Clinical Ops Workflow",
+   "stage": "Needs Analysis",
+   "amount": 260000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2027-01-31",
+   "next_step": "Map rollout sequencing against EHR go-live",
+   "ref_id": "SF-OPP-006jV000002P58FQAS"
+  },
+  {
+   "id": "GTM-0004-1",
+   "account_key": "GTM-0004",
+   "account": "Harborline Logistics",
+   "name": "Harborline - FY27 Renewal",
+   "stage": "Negotiation/Review",
+   "amount": 520000,
+   "renewal_base": 480000,
+   "is_renewal": true,
+   "close_date": "2026-12-31",
+   "next_step": "Resolve TMS sync escalation before pricing discussion",
+   "ref_id": "SF-OPP-006jV000002P58IQAS"
+  },
+  {
+   "id": "GTM-0006-1",
+   "account_key": "GTM-0006",
+   "account": "Tessellate Retail Group",
+   "name": "Tessellate - Store Ops Pilot",
+   "stage": "Prospecting",
+   "amount": 140000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2027-03-31",
+   "next_step": "Pilot scope for 20 stores",
+   "ref_id": "SF-OPP-006jV000002P58JQAS"
+  },
+  {
+   "id": "GTM-0007-1",
+   "account_key": "GTM-0007",
+   "account": "Quarry & Pine Manufacturing",
+   "name": "Quarry & Pine - Plant 2 Rollout",
+   "stage": "Prospecting",
+   "amount": 70000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2027-02-28",
+   "next_step": "Plant 2 onboarding plan",
+   "ref_id": "SF-OPP-006jV000002P58LQAS"
+  },
+  {
+   "id": "GTM-0008-1",
+   "account_key": "GTM-0008",
+   "account": "Lumen Arc Media",
+   "name": "Lumen Arc - Content Workflow",
+   "stage": "Closed Lost",
+   "amount": 95000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2026-04-10",
+   "next_step": "Lost on budget; revisit for FY27",
+   "ref_id": "SF-OPP-006jV000002P58MQAS"
+  },
+  {
+   "id": "GTM-0009-1",
+   "account_key": "GTM-0009",
+   "account": "Brightwater Insurance",
+   "name": "Brightwater - Claims Automation Expansion",
+   "stage": "Proposal/Price Quote",
+   "amount": 340000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2026-11-30",
+   "next_step": "Security questionnaire due; procurement review",
+   "ref_id": "SF-OPP-006jV000002P58OQAS"
+  },
+  {
+   "id": "GTM-0010-1",
+   "account_key": "GTM-0010",
+   "account": "Kestrel Biotech",
+   "name": "Kestrel - Lab Ops Discovery",
+   "stage": "Prospecting",
+   "amount": 45000,
+   "renewal_base": 0,
+   "is_renewal": false,
+   "close_date": "2027-06-30",
+   "next_step": "Budget not before 2027",
+   "ref_id": "SF-OPP-006jV000002P58PQAS"
+  }
+ ]
+}

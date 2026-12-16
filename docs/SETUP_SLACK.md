@@ -55,7 +55,7 @@ Copy the **Bot User OAuth Token** (starts with `xoxb-`).
 
 ## Step 4: Add both tokens to `.env`
 
-From `GTM_Orbit/`:
+From `gtm-orbit/`:
 
 ```bash
 cp .env.example .env     # only if you don't have a .env yet

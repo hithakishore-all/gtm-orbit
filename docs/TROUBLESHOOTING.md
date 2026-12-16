@@ -12,7 +12,7 @@ Slack setup, not in the app.
 | `npm: command not found` / `node: command not found` | Node.js isn't installed | Install Node.js 18.18 or newer from https://nodejs.org/, then open a new terminal |
 | `npm ci` fails with an engine or syntax error | Node.js is too old | `node -v` must be 18.18 or newer |
 | `npm ci` says the lock file is out of sync | You edited `package.json` | Run `npm install` instead |
-| `Cannot find module 'express'` | Dependencies aren't installed, or you're in the wrong folder | Run `npm ci` inside `GTM_Orbit/orbit` |
+| `Cannot find module 'express'` | Dependencies aren't installed, or you're in the wrong folder | Run `npm ci` inside `gtm-orbit/orbit` |
 | `Setup is not complete yet` | Live mode is missing settings | Fix each item listed, or run `npm run offline` |
 | `Port 3030 is already in use` | Another Orbit (or another app) is running | Close the other terminal, or set `ORBIT_PORT=3031` in `.env` |
 | The page doesn't load | The server isn't running, or you're on a different port | Check the terminal for the `Web console:` line and open that address |
@@ -25,7 +25,7 @@ Slack setup, not in the app.
 | `Could not connect to Snowflake: ... account ... is invalid` or `ENOTFOUND` | Wrong `SNOWFLAKE_ACCOUNT` | Copy the identifier from Snowsight (your name → Account → Copy account identifier). Use the `ORG-ACCOUNT` form with a hyphen, without `.snowflakecomputing.com`. |
 | `JWT token is invalid` | The public key in Snowflake doesn't match your private key | Redo [step 5](SETUP_SNOWFLAKE.md#step-5-create-the-apps-login-key-pair) and compare the fingerprints |
 | `User ... is not found` or `Incorrect username` | `08_slack_bot.sql` wasn't run, or `SNOWFLAKE_BOT_USER` differs | Run `08_slack_bot.sql` and keep `SNOWFLAKE_BOT_USER=GTM_SLACK_BOT` |
-| `private key not found` | The key file isn't at `GTM_Orbit/.keys/gtm_slack_bot.p8` | Create it ([step 5](SETUP_SNOWFLAKE.md#step-5-create-the-apps-login-key-pair)), or set `SNOWFLAKE_PRIVATE_KEY_FILE` |
+| `private key not found` | The key file isn't at `gtm-orbit/.keys/gtm_slack_bot.p8` | Create it ([step 5](SETUP_SNOWFLAKE.md#step-5-create-the-apps-login-key-pair)), or set `SNOWFLAKE_PRIVATE_KEY_FILE` |
 | `Object 'RANKED_QUEUE_V' does not exist or not authorized` | Setup files were skipped, or the bot lacks its role | Run `01` to `09` in order. Check `SHOW GRANTS TO USER GTM_SLACK_BOT;` lists `GTM_APP_RW`. |
 | `ACCOUNT_CONTACTS_V does not exist` | `09_orbit.sql` wasn't run | Run it. Until then, contact discovery falls back to permitted contacts only. |
 | The queue is empty | No Salesforce records in Snowflake | Run `05_salesforce_sample.sql` (or your own sync) |
@@ -72,7 +72,7 @@ Slack setup, not in the app.
 Run the smoke test. It tells you whether the app itself works on your machine:
 
 ```bash
-cd GTM_Orbit/orbit && npm test
+cd gtm-orbit/orbit && npm test
 ```
 
 If you open an issue, include your OS, `node -v`, the command you ran, and the terminal output with tokens and

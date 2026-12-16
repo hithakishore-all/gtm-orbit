@@ -1,7 +1,7 @@
 display_information:
   name: GTM Orbit
   description: Ask about an account, discover missing contacts, or get an outreach brief.
-  long_description: "GTM Orbit is your account intelligence and AI workflow workspace. Every account has a next move; Orbit helps you find it. Discover, Research, Compose and Validate run as agents on governed Snowflake data, then you approve. Nothing is sent. Commands: /orbit, /orbit account <name>, /orbit contacts <name>, /orbit brief <name>, /orbit reset."
+  long_description: "GTM Orbit is your account intelligence and AI workflow workspace. Every account has a next move; Orbit helps you find it. Discover, Research, Compose and Validate run as agents on governed Snowflake data, then you approve. Nothing is sent. Commands: /orbit, /orbit gap, /orbit account <name>, /orbit contacts <name>, /orbit brief <name>, /orbit reset."
   background_color: "#13233a"
 features:
   bot_user:
@@ -9,8 +9,8 @@ features:
     always_online: true
   slash_commands:
     - command: /orbit
-      description: Ranked accounts, account briefs, missing contacts
-      usage_hint: "[queue | account <name> | contacts <name> | brief <name> | reset | help]"
+      description: Quota gap, ranked accounts, account briefs, missing contacts
+      usage_hint: "[gap | queue | account <name> | contacts <name> | brief <name> | reset | help]"
       should_escape: false
 oauth_config:
   scopes:

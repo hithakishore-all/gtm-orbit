@@ -11,7 +11,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '..', '.env'), quiet: t
 if (process.argv.includes('--offline')) process.env.ORBIT_MOCK = '1';   // works on macOS, Linux and Windows
 const express = require('express');
 const engine = require('./lib/engine');
-const { store } = engine;
+const { store, quota } = engine;
 
 const PORT = Number(process.env.ORBIT_PORT || 3030);
 const HOST = process.env.ORBIT_HOST || '127.0.0.1';   // local only by default; the console has no login
@@ -38,7 +38,7 @@ const state = { slack: 'off', slackError: null, startedAt: new Date().toISOStrin
 app.get('/api/health', (_req, res) => res.json({ ok: true, data: store.mode, slack: state.slack, startedAt: state.startedAt }));
 
 app.get('/api/status', wrap(async (_req, res) => {
-  res.json({ data: store.mode, slack: state.slack, slackError: state.slackError, agents: 'scripted',
+  res.json({ data: store.mode, quota: quota.store.mode, slack: state.slack, slackError: state.slackError, agents: 'scripted',
     port: PORT, account: process.env.SNOWFLAKE_ACCOUNT || null });
 }));
 app.get('/api/queue', wrap(async (_req, res) => res.json(await store.queue())));
@@ -81,7 +81,13 @@ app.post('/api/flows/:id/actions', wrap(async (req, res) => {
   const r = await store.aeAction(req.params.id, action, await actingUser(key), text, idem);
   res.json({ ...r, flow: await store.flow(req.params.id) });
 }));
-app.post('/api/reset', wrap(async (_req, res) => { await store.reset(); res.json({ ok: true }); }));
+app.post('/api/reset', wrap(async (_req, res) => { await store.reset(); await quota.reset(); res.json({ ok: true }); }));
+
+// Quota Gap: the number left to close, the deals that count and what blocks each one
+app.get('/api/quota', wrap(async (_req, res) => res.json(await quota.view())));
+app.post('/api/quota/plan', wrap(async (req, res) => res.json(await quota.savePlan(req.body, 'web:ae'))));
+app.post('/api/quota/replies', wrap(async (req, res) => res.json(await quota.logReply(req.body, 'web:ae'))));
+app.get('/api/quota/events', wrap(async (_req, res) => res.json(await quota.store.events())));
 
 // Live mode needs a Snowflake account and the bot's private key. Say exactly what is missing.
 function preflight() {
@@ -104,12 +110,18 @@ function preflight() {
   }
   try {
     await store.init();
+    await quota.store.init().catch((e) => { throw Object.assign(e, { quota: true }); });
   } catch (e) {
+    if (e.quota) {
+      console.error(`\n[orbit] Quota Gap could not read Postgres: ${e.message}\n        Check QUOTA_DATABASE_URL in .env (see docs/SETUP_POSTGRES.md), or remove it to use the offline quota data.\n`);
+      process.exit(1);
+    }
     console.error(`\n[orbit] Could not connect to Snowflake: ${e.message}\n        Run offline instead with: npm run offline\n`);
     process.exit(1);
   }
   const server = app.listen(PORT, HOST, () => {
     console.log(`\n  GTM Orbit · ${store.mode === 'live' ? 'live Snowflake data' : 'offline snapshot'}`);
+    if (quota.store.mode === 'postgres') console.log('  Quota Gap:    Postgres');
     console.log(`  Web console:  http://localhost:${server.address().port}`);
   });
   server.on('error', (e) => {

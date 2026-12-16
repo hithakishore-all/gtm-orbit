@@ -38,7 +38,7 @@ The keyboard shortcut is `Cmd + Shift + Enter` on Mac or `Ctrl + Shift + Enter` 
 executes only the statement under the cursor.
 
 **With the Snowflake CLI.** Install the [Snowflake CLI](https://docs.snowflake.com/en/developer-guide/snowflake-cli/installation/installation)
-and add a connection (`snow connection add`). Then from `GTM_Orbit/`:
+and add a connection (`snow connection add`). Then from `gtm-orbit/`:
 
 ```bash
 for f in 01_setup 02_tables 03_views 04_seed_data 05_salesforce_sample 06_agents 07_scripted_agents; do
@@ -88,7 +88,7 @@ SELECT EVENT, ACTOR, DURATION_MS FROM GTM_DEMO.APP.FLOW_TRACE_V ORDER BY TS;
 ## Step 5: Create the app's login (key pair)
 
 The app logs in as a service user with a key pair, so no password is stored anywhere. In a terminal, from
-`GTM_Orbit/`:
+`gtm-orbit/`:
 
 ```bash
 mkdir -p .keys
@@ -121,7 +121,7 @@ openssl rsa -pubin -in .keys/gtm_slack_bot.pub -outform DER 2>/dev/null | openss
 
 1. In Snowsight, click your name (bottom left), then **Account**, then **Copy account identifier**. It looks like
    `ABCDEFG-XY12345`.
-2. From `GTM_Orbit/`, run `cp .env.example .env`. Open `.env` and set `SNOWFLAKE_ACCOUNT=ABCDEFG-XY12345`.
+2. From `gtm-orbit/`, run `cp .env.example .env`. Open `.env` and set `SNOWFLAKE_ACCOUNT=ABCDEFG-XY12345`.
 
 Use a hyphen between the two parts of the identifier, not a dot.
 
@@ -184,6 +184,6 @@ DROP ROLE IF EXISTS GTM_AGENT_RO;
 DROP WAREHOUSE IF EXISTS GTM_DEMO_WH;
 ```
 
-Then delete `GTM_Orbit/.keys/`.
+Then delete `gtm-orbit/.keys/`.
 
 Having trouble? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md#snowflake).
