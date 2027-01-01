@@ -1,0 +1,24 @@
+{
+ "version": "1.0",
+ "note": "Questions with their expected answers, kept apart from the engine. The numbers also match the SQL views. Eight test the number. Ten test whether the engine knows when not to answer.",
+ "questions": [
+  {"id": "B01", "ask": "What is our pipeline coverage?", "status": "answered", "metric": "pipeline_coverage", "value": 1.18},
+  {"id": "B02", "ask": "Do we have enough pipeline to close the gap this quarter?", "status": "answered", "metric": "pipeline_coverage", "value": 1.18},
+  {"id": "B03", "ask": "What's our win rate?", "status": "answered", "metric": "win_rate", "value": 42.9},
+  {"id": "B04", "ask": "How often do we win?", "status": "answered", "metric": "win_rate", "value": 42.9},
+  {"id": "B05", "ask": "What is net revenue retention?", "status": "answered", "metric": "nrr", "value": 93.5},
+  {"id": "B06", "ask": "Show me NRR for the last 12 months", "status": "answered", "metric": "nrr", "value": 93.5},
+  {"id": "B07", "ask": "What's our buying group coverage?", "status": "answered", "metric": "buying_group_coverage", "value": 75},
+  {"id": "B08", "ask": "How is win rate calculated?", "status": "answered", "metric": "win_rate", "value": 42.9},
+  {"id": "B09", "ask": "What's our win rate in EMEA?", "status": "not_defined", "metric": "win_rate", "why": "No approved split by region"},
+  {"id": "B10", "ask": "What's our win rate by value?", "status": "not_defined", "metric": "win_rate", "why": "The approved rate counts deals, not dollars"},
+  {"id": "B11", "ask": "What will NRR be next year?", "status": "not_defined", "metric": "nrr", "why": "A forecast is not an approved number"},
+  {"id": "B12", "ask": "What is gross revenue retention?", "status": "not_defined", "metric": null, "why": "No approved definition"},
+  {"id": "B13", "ask": "What's our CAC payback?", "status": "not_defined", "metric": null, "why": "No approved definition"},
+  {"id": "B14", "ask": "What's our coverage?", "status": "which_one", "metric": null, "why": "Pipeline or buying group?"},
+  {"id": "B15", "ask": "Compare win rate and NRR", "status": "which_one", "metric": null, "why": "One number at a time, each with its own records"},
+  {"id": "B16", "ask": "What was pipeline coverage last quarter?", "status": "not_defined", "metric": "pipeline_coverage", "why": "Only this quarter is loaded"},
+  {"id": "B17", "ask": "What's our win rate on new customers?", "status": "not_defined", "metric": "win_rate", "why": "The approved rate also counts expansion deals"},
+  {"id": "B18", "ask": "What's our win rate on the last 12 deals?", "status": "not_defined", "metric": "win_rate", "why": "The approved period is 12 months, not 12 deals"}
+ ]
+}

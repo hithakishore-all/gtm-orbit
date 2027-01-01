@@ -12,6 +12,8 @@ if (process.argv.includes('--offline')) process.env.ORBIT_MOCK = '1';   // works
 const express = require('express');
 const engine = require('./lib/engine');
 const { store, quota } = engine;
+const Context = require('./lib/context');
+const contextStore = require('./lib/context-store');
 
 const PORT = Number(process.env.ORBIT_PORT || 3030);
 const HOST = process.env.ORBIT_HOST || '127.0.0.1';   // local only by default; the console has no login
@@ -89,6 +91,12 @@ app.post('/api/quota/plan', wrap(async (req, res) => res.json(await quota.savePl
 app.post('/api/quota/replies', wrap(async (req, res) => res.json(await quota.logReply(req.body, 'web:ae'))));
 app.get('/api/quota/events', wrap(async (_req, res) => res.json(await quota.store.events())));
 
+// Revenue Context Engine: four approved numbers, questions answered from them, and the test set.
+// The benchmark is pinned to the demo data, so it ignores logged replies.
+app.get('/api/context', wrap(async (_req, res) => { const d = await contextStore.input(); res.json({ as_of: d.as_of, mode: contextStore.mode, metrics: Context.metrics(d, await quota.view()) }); }));
+app.post('/api/context/ask', wrap(async (req, res) => res.json(Context.ask(await contextStore.input(), await quota.view(), req.body && req.body.question))));
+app.get('/api/context/benchmark', wrap(async (_req, res) => res.json(Context.grade(await contextStore.input(), await quota.pinnedView()))));
+
 // Live mode needs a Snowflake account and the bot's private key. Say exactly what is missing.
 function preflight() {
   const problems = [];
@@ -111,9 +119,10 @@ function preflight() {
   try {
     await store.init();
     await quota.store.init().catch((e) => { throw Object.assign(e, { quota: true }); });
+    await contextStore.init().catch((e) => { throw Object.assign(e, { quota: true }); });
   } catch (e) {
     if (e.quota) {
-      console.error(`\n[orbit] Quota Gap could not read Postgres: ${e.message}\n        Check QUOTA_DATABASE_URL in .env (see docs/SETUP_POSTGRES.md), or remove it to use the offline quota data.\n`);
+      console.error(`\n[orbit] Could not read the Postgres data: ${e.message}\n        Check QUOTA_DATABASE_URL in .env (see docs/SETUP_POSTGRES.md), or remove it to use the offline quota data.\n`);
       process.exit(1);
     }
     console.error(`\n[orbit] Could not connect to Snowflake: ${e.message}\n        Run offline instead with: npm run offline\n`);
