@@ -32,7 +32,7 @@ Version 2 puts the gap, the deals and the buyer's reply on one screen, while the
 
 It comes as two front ends on one engine:
 
-- **Web console** (`http://localhost:3030`): queue, signals, buying group, brief, edit/approve, audit trail.
+- **Web console** (`http://localhost:3030`): quota gap, [revenue context](#revenue-context-one-meaning-for-every-number), queue, signals, buying group, brief, edit/approve, audit trail.
 - **Slack bot** (`/orbit`): ask about an account, discover missing contacts, or get an outreach brief, all in Slack.
 
 ![GTM Orbit preparing a brief: the orbit lights up stage by stage](docs/screenshots/02-agents-running.png)
@@ -48,20 +48,21 @@ It comes as two front ends on one engine:
 2. [Try it in 2 minutes (no accounts needed)](#try-it-in-2-minutes-no-accounts-needed)
 3. [Three ways to run it](#three-ways-to-run-it)
 4. [Quota gap: what is left to close](#quota-gap-what-is-left-to-close)
-5. [Using the web console](#using-the-web-console)
-6. [Using the Slack bot](#using-the-slack-bot)
-7. [The 10 demo accounts](#the-10-demo-accounts)
-8. [How it works](#how-it-works)
-9. [Beyond the prototype](#beyond-the-prototype)
-10. [Full setup: live Salesforce, Snowflake and Slack](#full-setup-live-salesforce-snowflake-and-slack)
-11. [Configuration reference](#configuration-reference)
-12. [HTTP API](#http-api)
-13. [Testing](#testing)
-14. [Project layout](#project-layout)
-15. [Security and data handling](#security-and-data-handling)
-16. [Troubleshooting](#troubleshooting)
-17. [FAQ and limitations](#faq-and-limitations)
-18. [License](#license)
+5. [Revenue context: one meaning for every number](#revenue-context-one-meaning-for-every-number)
+6. [Using the web console](#using-the-web-console)
+7. [Using the Slack bot](#using-the-slack-bot)
+8. [The 10 demo accounts](#the-10-demo-accounts)
+9. [How it works](#how-it-works)
+10. [Beyond the prototype](#beyond-the-prototype)
+11. [Full setup: live Salesforce, Snowflake and Slack](#full-setup-live-salesforce-snowflake-and-slack)
+12. [Configuration reference](#configuration-reference)
+13. [HTTP API](#http-api)
+14. [Testing](#testing)
+15. [Project layout](#project-layout)
+16. [Security and data handling](#security-and-data-handling)
+17. [Troubleshooting](#troubleshooting)
+18. [FAQ and limitations](#faq-and-limitations)
+19. [License](#license)
 
 ---
 
@@ -173,6 +174,48 @@ and choose **Not this quarter**. The uncovered part grows from $243K to $413K, a
 **What is simulated:** the quota and deals are fictional, and the stage rates are illustrative placeholders, not measured
 win rates. The seller chooses what a reply means; Orbit doesn't interpret it. Quota data is offline by default, or on
 Postgres ([setup](docs/SETUP_POSTGRES.md)).
+
+---
+
+## Revenue context: one meaning for every number
+
+Ask two people for net revenue retention and you can get two answers from the same records. In the demo, quick math says
+**110%**, which looks like growth. The approved definition says **93.5%**: the customers we already had are shrinking, and new
+ones hide it. An AI assistant that picks the wrong one will say it just as confidently.
+
+The Revenue Context Engine holds the approved meaning of four numbers and answers only from those.
+
+![Revenue context: the approved number next to the quick one, and a question it won't answer](docs/screenshots/08-revenue-context.png)
+
+| Number | Approved | Quick math | Why they differ |
+| --- | --- | --- | --- |
+| Pipeline coverage | 1.18x | 2.18x | Quick math counts a renewal's existing revenue |
+| Win rate | 42.9% | 50% | Quick math counts renewals and a duplicate |
+| Net revenue retention | 93.5% | 110.1% | Quick math counts new customers |
+| Buying-group coverage | 75% | 100% | Quick math counts any deal with one contact |
+
+**The rule: a number without an approved definition is not an answer.**
+
+- Every answer shows its definition, its owner, the records counted and the records left out.
+- Any word the engine doesn't understand stops the answer. "Win rate in EMEA" gets *no approved answer*, not the overall rate.
+- A source that is too old is withheld. A missing amount is reported as unknown, never as zero.
+- It shares Quota Gap's rules. Log a "no" from Brightwater and pipeline coverage falls from 1.18x to 0.47x.
+
+**The benchmark.** [`context/benchmark.json`](context/benchmark.json) has 18 questions with expected answers. Eight test the number.
+Ten test whether the engine knows when not to answer.
+
+```bash
+cd orbit
+npm run benchmark                          # the built-in engine: 18 of 18 correct
+npm run benchmark -- --answers mine.json   # grade another assistant on the same questions
+```
+
+**What this does and doesn't show.** The questions and the engine were written together, so 18 of 18 is a regression check, not
+proof of accuracy on real questions. Matching is by rules, not a language model, so unusual wording gets turned down. All data
+is fictional, and "approved by finance" is part of the demo. It isn't in the Slack bot yet.
+
+To change a meaning, edit [`context/definitions.json`](context/definitions.json), run `python3 data/generate_context.py`, then run the
+tests and the benchmark. Postgres setup is the same as Quota Gap's ([guide](docs/SETUP_POSTGRES.md)).
 
 ---
 
@@ -440,8 +483,9 @@ API: health, queue, buying group, a full brief where Validate rejects then passe
 approval, the no-permitted-contact stop, bad-input errors, and reset. It needs no accounts and takes about
 10 seconds.
 
-`test/quota.test.js` checks every counting rule, the Slack card and the quota API. `test/postgres.test.js` is skipped unless
-`TEST_DATABASE_URL` points at a **throwaway** Postgres database, because it drops and recreates the `quota_gap` schema.
+`test/quota.test.js` checks every counting rule, the Slack card and the quota API. `test/context.test.js` checks the four approved
+numbers, the questions the engine must turn down and the benchmark. `test/postgres.test.js` is skipped unless
+`TEST_DATABASE_URL` points at a **throwaway** Postgres database, because it drops and recreates the `quota_gap` and `revenue_context` schemas.
 
 To check live mode, run `npm start`, open the console, and run Northstar. Then compare with Snowflake:
 
@@ -472,19 +516,22 @@ gtm-orbit/
 │   ├── lib/mock-store.js     offline data (replays mock/fixtures.json)
 │   ├── lib/quota.js          Quota Gap rules (shared by server, Slack and demo)
 │   ├── lib/quota-store.js    quota data: offline file or Postgres
+│   ├── lib/context.js        Revenue Context Engine (shared by server, benchmark and demo)
+│   ├── lib/context-store.js  definitions and records: offline file or Postgres
 │   ├── lib/slack.js          /orbit command, mentions, buttons, modals
 │   ├── lib/slack-blocks.js   Slack message layouts
 │   ├── public/               web console (HTML, CSS, JS; no build step)
 │   ├── mock/                 offline snapshot (fixtures.json) and quota data (quota.json)
 │   ├── slack-manifest.yml    Slack app definition
 │   └── test/                 end-to-end, quota and Postgres tests
-├── postgres/                 Quota Gap schema, views, seed, app login, checks
+├── context/                  approved definitions and benchmark questions
+├── postgres/                 Quota Gap and revenue context: schemas, views, seeds, app login, checks
 ├── snowflake/                SQL, run in numeric order (see SETUP_SNOWFLAKE.md)
 │   └── seed/                 the same seed data as CSV
 ├── salesforce/               import files for the 10 demo accounts
 ├── watch.html                demo videos page (versions 1 and 2)
 ├── scripts/                  seeding, export, build and video-recording helpers
-└── data/                     generate_data.py (accounts) and generate_quota.py (quota)
+└── data/                     generate_data.py (accounts), generate_quota.py (quota), generate_context.py (revenue context)
 ```
 
 ---

@@ -72,6 +72,8 @@ const quota = {
     const [input, events, queue, flows] = await Promise.all([quotaStore.input(), quotaStore.events(), store.queue(), store.recentFlows()]);
     return quotaEngine.compute(input, { queue, flows, events });
   },
+  // The same deals without briefs or replies: what the benchmark's expected answers were checked against.
+  async pinnedView() { const [input, queue] = await Promise.all([quotaStore.input(), store.queue()]); return quotaEngine.compute(input, { queue }); },
   async savePlan(body, actor) { await quotaStore.add(quotaEngine.checkPlan(await quota.view(), body), actor); return quota.view(); },
   async logReply(body, actor) { await quotaStore.add(quotaEngine.checkReply(await quota.view(), body), actor); return quota.view(); },
   reset: () => quotaStore.reset(),

@@ -1,0 +1,54 @@
+{
+ "version": "1.0",
+ "note": "The approved meaning of each revenue number. The engine answers from these and nothing else.",
+ "metrics": [
+  {
+   "id": "pipeline_coverage", "name": "Pipeline coverage", "unit": "x", "owner": "Revenue operations", "version": "1.0",
+   "question": "Do we have enough open business to close the gap?",
+   "definition": "New revenue from open deals that can close this quarter, divided by what is left to close.",
+   "formula": "open new revenue this quarter / (quota - closed this quarter)",
+   "leaves_out": ["Existing revenue inside a renewal", "Deals that close after the quarter ends", "Deals the buyer has said no or not this quarter to"],
+   "sources": ["quota", "open_deals"],
+   "shortcut": "Full deal amounts, including all of a renewal",
+   "shortcut_why": "A renewal's existing revenue doesn't close any of the gap.",
+   "phrases": ["pipeline coverage", "coverage ratio", "pipeline cover", "enough pipeline"],
+   "words": ["quarter", "q4", "gap", "quota", "open", "close", "cover"]
+  },
+  {
+   "id": "win_rate", "name": "Win rate", "unit": "%", "owner": "Revenue operations", "version": "1.0",
+   "question": "How often do we win a new sale?",
+   "definition": "New and expansion deals won in the last 12 months, divided by all new and expansion deals that closed, won or lost. Counted by deal.",
+   "formula": "won / (won + lost)",
+   "leaves_out": ["Renewals", "Open deals", "Duplicate records"],
+   "sources": ["closed_deals"],
+   "shortcut": "Every closed record, including renewals and duplicates",
+   "shortcut_why": "Renewals are won far more often than new sales, so they lift the number.",
+   "phrases": ["win rate", "close rate", "winrate", "how often do we win"],
+   "words": ["deals", "deal"], "periods": ["last 12 months", "last twelve months"]
+  },
+  {
+   "id": "nrr", "name": "Net revenue retention", "unit": "%", "owner": "Finance", "version": "1.0",
+   "question": "Are the customers we already had growing or shrinking?",
+   "definition": "Today's recurring revenue from customers we had 12 months ago, divided by what those same customers paid then.",
+   "formula": "recurring revenue today / recurring revenue 12 months ago, same customers",
+   "leaves_out": ["Customers who joined in the last 12 months", "Customers with a missing amount, reported as unknown"],
+   "sources": ["customer_revenue"],
+   "shortcut": "All revenue today divided by all revenue a year ago",
+   "shortcut_why": "New customers hide the revenue that existing ones took away.",
+   "phrases": ["net revenue retention", "net retention", "net dollar retention", "nrr", "ndr"],
+   "words": ["customers", "existing"], "periods": ["last 12 months", "last twelve months"]
+  },
+  {
+   "id": "buying_group_coverage", "name": "Buying-group coverage", "unit": "%", "owner": "Revenue operations", "version": "1.0",
+   "question": "Can we reach the people who decide?",
+   "definition": "Buying roles filled by someone we're allowed to contact, divided by the four roles each open deal this quarter needs.",
+   "formula": "roles covered / (open deals this quarter x 4)",
+   "leaves_out": ["People who opted out", "Contacts with no title or email", "Deals that close after the quarter ends"],
+   "sources": ["open_deals", "contacts"],
+   "shortcut": "Deals with at least one contact",
+   "shortcut_why": "One friendly contact isn't a buying group.",
+   "phrases": ["buying group coverage", "buying committee coverage", "stakeholder coverage", "role coverage", "buying roles"],
+   "words": ["deals", "deal", "open", "quarter", "q4", "covered", "roles"]
+  }
+ ]
+}

@@ -10,8 +10,9 @@ const Gap = (() => {
     Gap.view = view;
     $('#gapView').hidden = view !== 'gap';
     $('#accountsView').hidden = view !== 'accounts';
+    $('#contextView').hidden = view !== 'context';
     document.querySelectorAll('.views button').forEach((b) => (b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
-    history.replaceState(null, '', view === 'gap' ? '#gap' : '#' + (S.key || ''));
+    history.replaceState(null, '', view === 'accounts' ? '#' + (S.key || '') : '#' + view);
     window.scrollTo(0, 0);
   }
   async function load() {
@@ -101,7 +102,7 @@ const Gap = (() => {
 
   // returns true when the click belonged to this screen
   async function onClick(t) {
-    if (t.dataset.view) { if (t.dataset.view === 'gap') await load(); show(t.dataset.view); return true; }
+    if (t.dataset.view) { if (t.dataset.view === 'gap') await load(); if (t.dataset.view === 'context') await Context.load(); show(t.dataset.view); return true; }
     const kind = t.dataset.gap; if (!kind) return false;
     const key = t.dataset.key;
     if (kind === 'save') { data = await api('/api/quota/plan', { method: 'POST', body: { deal_ids: [...picked] } }); render(); toast('Plan saved. The gap has not changed.'); return true; }

@@ -20,6 +20,7 @@
   <nav class="views" aria-label="Workspace">
     <button type="button" data-view="gap" aria-current="page">Quota gap</button>
     <button type="button" data-view="accounts">Accounts</button>
+    <button type="button" data-view="context">Revenue context</button>
   </nav>
   <p class="promise">Every account has a next move. Orbit helps you find it.</p>
   <div class="status" id="status" aria-live="polite"></div>
@@ -27,6 +28,8 @@
 </header>
 
 <main class="gap-view" id="gapView"><div class="empty">Working out your gap…</div></main>
+
+<main class="gap-view" id="contextView" hidden><div class="empty">Loading the approved numbers…</div></main>
 
 <div id="accountsView" hidden>
 <main class="shell">
@@ -91,6 +94,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="gap.js"></script>
+<script src="context.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

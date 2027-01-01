@@ -17,6 +17,9 @@ const css = read('orbit/public/styles.css');
 const app = read('orbit/public/app.js');
 const gap = read('orbit/public/gap.js');
 const quotaEngine = read('orbit/lib/quota.js');     // the same engine file the server uses
+const contextUi = read('orbit/public/context.js');
+const contextEngine = read('orbit/lib/context.js');
+const contextData = JSON.parse(read('orbit/mock/context.json'));
 const quotaData = JSON.parse(read('orbit/mock/quota.json'));
 
 // Same logic as mock-store.js + engine.js + server.js routes, adapted for the browser.
@@ -141,7 +144,8 @@ const shim = `
       contacts: contacts, permitted: contacts.filter(function (c) { return c.permitted; }), blocked: blocked, missing: missing };
   }
 
-  var QD = ${JSON.stringify(quotaData)}, quotaEvents = [];
+  var QD = ${JSON.stringify(quotaData)}, quotaEvents = [], CD = ${JSON.stringify(contextData)};
+  function pinnedQuota() { return self.OrbitQuota.compute(QD, { queue: store.queue(), flows: [], events: [] }); }
   function quotaView() { return self.OrbitQuota.compute(QD, { queue: store.queue(), flows: store.recentFlows(), events: quotaEvents }); }
   function quotaAdd(e) { quotaEvents.push(Object.assign({}, e, { actor: USER, ts: new Date().toISOString() })); return quotaView(); }
 
@@ -151,6 +155,9 @@ const shim = `
     if (p === '/api/quota/plan' && method === 'POST') return quotaAdd(self.OrbitQuota.checkPlan(quotaView(), body));
     if (p === '/api/quota/replies' && method === 'POST') return quotaAdd(self.OrbitQuota.checkReply(quotaView(), body));
     if (p === '/api/quota/events') return clone(quotaEvents);
+    if (p === '/api/context') return { as_of: CD.as_of, mode: 'offline', metrics: self.OrbitContext.metrics(CD, quotaView()) };
+    if (p === '/api/context/ask' && method === 'POST') return self.OrbitContext.ask(CD, quotaView(), body && body.question);
+    if (p === '/api/context/benchmark') return self.OrbitContext.grade(CD, pinnedQuota());
     if (p === '/api/health') return { ok: true, data: 'offline' };
     if (p === '/api/status') return { data: 'offline', slack: 'off', slackError: null, agents: 'scripted', port: null, account: null, demo: true };
     if (p === '/api/queue') return store.queue();
@@ -197,8 +204,8 @@ const shim = `
 html = html
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + css + '\n</style>')
   .replace('href="/" aria-label="GTM Orbit home"', 'href="./" aria-label="GTM Orbit home"')
-  .replace('<script src="gap.js"></script>\n<script src="app.js"></script>', () =>
-    [quotaEngine, shim, gap, app].map((s) => '<script>' + safe(s) + '</script>').join('\n'))
+  .replace('<script src="gap.js"></script>\n<script src="context.js"></script>\n<script src="app.js"></script>', () =>
+    [quotaEngine, contextEngine, shim, gap, contextUi, app].map((s) => '<script>' + safe(s) + '</script>').join('\n'))
   .replace('<div class="status"', '<a class="ghost" href="watch.html" style="text-decoration:none">Watch the video</a>\n  <div class="status"')
   .replace('<title>GTM Orbit</title>', '<title>GTM Orbit · Live demo</title>');
 

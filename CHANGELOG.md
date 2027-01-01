@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (2027-01-01)
+
+- **Revenue Context Engine**, a new screen: pipeline coverage, win rate, net revenue retention and buying-group coverage,
+  each with one approved definition, the records behind it and what was left out.
+- Ask a question and get the approved number, or a plain "no approved answer". Any word the engine doesn't understand stops it.
+- 18 benchmark questions with expected answers, 10 of which should be turned down or sent back. `npm run benchmark` runs them,
+  and `--answers` grades another assistant on the same set.
+- Postgres: a `revenue_context` schema with the four metrics as SQL views, read-only for the app login. **If you already use
+  Postgres for Quota Gap, run `npm run quota:setup -- --app-role` again.** Saved plans and replies are kept.
+
 ## 1.1.0 (2026-12-16)
 
 - **Quota gap**, the new opening screen: what is left to close, the open deals that count, who is missing, the outreach

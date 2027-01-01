@@ -1,13 +1,14 @@
 {
   "name": "gtm-orbit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "GTM Orbit: account intelligence and AI workflow workspace (web console + Slack bot) on Snowflake.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "offline": "node server.js --offline",
-    "test": "node --test test/smoke.test.js test/quota.test.js test/postgres.test.js",
+    "test": "node --test test/smoke.test.js test/quota.test.js test/context.test.js test/postgres.test.js",
+    "benchmark": "node ../scripts/context_benchmark.js",
     "quota:setup": "node ../scripts/quota_db_setup.js"
   },
   "dependencies": {

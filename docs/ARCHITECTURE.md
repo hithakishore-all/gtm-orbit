@@ -231,3 +231,21 @@ account store, so quota data can live in Postgres while accounts stay offline.
 - **Offline snapshot from the deployed code.** `scripts/build_orbit_fixtures.py` runs the same agent functions
   as the Snowflake procedure, so offline and live runs behave the same.
 - **Pinned "today".** `DEMO_CONFIG.AS_OF_DATE` keeps freshness and recency windows stable for recordings.
+
+## Revenue Context Engine
+
+`orbit/lib/context.js` has three pure functions: `metrics(data, quota)`, `ask(data, quota, question)` and `grade(data, quota, answers?)`.
+`data` is the definitions, sources, closed deals and customer revenue. `quota` is Quota Gap's own view, so both screens agree on
+which deals are open.
+
+| `ask` returns | When |
+| --- | --- |
+| `answered` | One approved metric, and every other word is understood |
+| `which_one` | Two metrics, or a word such as "coverage" that fits two |
+| `not_defined` | No approved metric, or a word that would change the meaning (region, period, segment) |
+| `withheld` | A source is older than its `max_age_days`, or there is nothing to divide by |
+
+API: `GET /api/context`, `POST /api/context/ask` with `{"question": "..."}`, and `GET /api/context/benchmark`.
+
+`postgres/07_context_views.sql` states the same four metrics as SQL. `test/postgres.test.js` checks that the SQL views, the app on
+Postgres and the offline app agree, before and after a buyer says no. The app login can only read the `revenue_context` schema.

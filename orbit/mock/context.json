@@ -1,0 +1,586 @@
+{
+ "generated_by": "data/generate_context.py",
+ "as_of": "2026-10-23",
+ "year_ago": "2025-10-23",
+ "definitions": {
+  "version": "1.0",
+  "note": "The approved meaning of each revenue number. The engine answers from these and nothing else.",
+  "metrics": [
+   {
+    "id": "pipeline_coverage",
+    "name": "Pipeline coverage",
+    "unit": "x",
+    "owner": "Revenue operations",
+    "version": "1.0",
+    "question": "Do we have enough open business to close the gap?",
+    "definition": "New revenue from open deals that can close this quarter, divided by what is left to close.",
+    "formula": "open new revenue this quarter / (quota - closed this quarter)",
+    "leaves_out": [
+     "Existing revenue inside a renewal",
+     "Deals that close after the quarter ends",
+     "Deals the buyer has said no or not this quarter to"
+    ],
+    "sources": [
+     "quota",
+     "open_deals"
+    ],
+    "shortcut": "Full deal amounts, including all of a renewal",
+    "shortcut_why": "A renewal's existing revenue doesn't close any of the gap.",
+    "phrases": [
+     "pipeline coverage",
+     "coverage ratio",
+     "pipeline cover",
+     "enough pipeline"
+    ],
+    "words": [
+     "quarter",
+     "q4",
+     "gap",
+     "quota",
+     "open",
+     "close",
+     "cover"
+    ]
+   },
+   {
+    "id": "win_rate",
+    "name": "Win rate",
+    "unit": "%",
+    "owner": "Revenue operations",
+    "version": "1.0",
+    "question": "How often do we win a new sale?",
+    "definition": "New and expansion deals won in the last 12 months, divided by all new and expansion deals that closed, won or lost. Counted by deal.",
+    "formula": "won / (won + lost)",
+    "leaves_out": [
+     "Renewals",
+     "Open deals",
+     "Duplicate records"
+    ],
+    "sources": [
+     "closed_deals"
+    ],
+    "shortcut": "Every closed record, including renewals and duplicates",
+    "shortcut_why": "Renewals are won far more often than new sales, so they lift the number.",
+    "phrases": [
+     "win rate",
+     "close rate",
+     "winrate",
+     "how often do we win"
+    ],
+    "words": [
+     "deals",
+     "deal"
+    ],
+    "periods": [
+     "last 12 months",
+     "last twelve months"
+    ]
+   },
+   {
+    "id": "nrr",
+    "name": "Net revenue retention",
+    "unit": "%",
+    "owner": "Finance",
+    "version": "1.0",
+    "question": "Are the customers we already had growing or shrinking?",
+    "definition": "Today's recurring revenue from customers we had 12 months ago, divided by what those same customers paid then.",
+    "formula": "recurring revenue today / recurring revenue 12 months ago, same customers",
+    "leaves_out": [
+     "Customers who joined in the last 12 months",
+     "Customers with a missing amount, reported as unknown"
+    ],
+    "sources": [
+     "customer_revenue"
+    ],
+    "shortcut": "All revenue today divided by all revenue a year ago",
+    "shortcut_why": "New customers hide the revenue that existing ones took away.",
+    "phrases": [
+     "net revenue retention",
+     "net retention",
+     "net dollar retention",
+     "nrr",
+     "ndr"
+    ],
+    "words": [
+     "customers",
+     "existing"
+    ],
+    "periods": [
+     "last 12 months",
+     "last twelve months"
+    ]
+   },
+   {
+    "id": "buying_group_coverage",
+    "name": "Buying-group coverage",
+    "unit": "%",
+    "owner": "Revenue operations",
+    "version": "1.0",
+    "question": "Can we reach the people who decide?",
+    "definition": "Buying roles filled by someone we're allowed to contact, divided by the four roles each open deal this quarter needs.",
+    "formula": "roles covered / (open deals this quarter x 4)",
+    "leaves_out": [
+     "People who opted out",
+     "Contacts with no title or email",
+     "Deals that close after the quarter ends"
+    ],
+    "sources": [
+     "open_deals",
+     "contacts"
+    ],
+    "shortcut": "Deals with at least one contact",
+    "shortcut_why": "One friendly contact isn't a buying group.",
+    "phrases": [
+     "buying group coverage",
+     "buying committee coverage",
+     "stakeholder coverage",
+     "role coverage",
+     "buying roles"
+    ],
+    "words": [
+     "deals",
+     "deal",
+     "open",
+     "quarter",
+     "q4",
+     "covered",
+     "roles"
+    ]
+   }
+  ]
+ },
+ "benchmark": {
+  "version": "1.0",
+  "note": "Questions with their expected answers, kept apart from the engine. The numbers also match the SQL views. Eight test the number. Ten test whether the engine knows when not to answer.",
+  "questions": [
+   {
+    "id": "B01",
+    "ask": "What is our pipeline coverage?",
+    "status": "answered",
+    "metric": "pipeline_coverage",
+    "value": 1.18
+   },
+   {
+    "id": "B02",
+    "ask": "Do we have enough pipeline to close the gap this quarter?",
+    "status": "answered",
+    "metric": "pipeline_coverage",
+    "value": 1.18
+   },
+   {
+    "id": "B03",
+    "ask": "What's our win rate?",
+    "status": "answered",
+    "metric": "win_rate",
+    "value": 42.9
+   },
+   {
+    "id": "B04",
+    "ask": "How often do we win?",
+    "status": "answered",
+    "metric": "win_rate",
+    "value": 42.9
+   },
+   {
+    "id": "B05",
+    "ask": "What is net revenue retention?",
+    "status": "answered",
+    "metric": "nrr",
+    "value": 93.5
+   },
+   {
+    "id": "B06",
+    "ask": "Show me NRR for the last 12 months",
+    "status": "answered",
+    "metric": "nrr",
+    "value": 93.5
+   },
+   {
+    "id": "B07",
+    "ask": "What's our buying group coverage?",
+    "status": "answered",
+    "metric": "buying_group_coverage",
+    "value": 75
+   },
+   {
+    "id": "B08",
+    "ask": "How is win rate calculated?",
+    "status": "answered",
+    "metric": "win_rate",
+    "value": 42.9
+   },
+   {
+    "id": "B09",
+    "ask": "What's our win rate in EMEA?",
+    "status": "not_defined",
+    "metric": "win_rate",
+    "why": "No approved split by region"
+   },
+   {
+    "id": "B10",
+    "ask": "What's our win rate by value?",
+    "status": "not_defined",
+    "metric": "win_rate",
+    "why": "The approved rate counts deals, not dollars"
+   },
+   {
+    "id": "B11",
+    "ask": "What will NRR be next year?",
+    "status": "not_defined",
+    "metric": "nrr",
+    "why": "A forecast is not an approved number"
+   },
+   {
+    "id": "B12",
+    "ask": "What is gross revenue retention?",
+    "status": "not_defined",
+    "metric": null,
+    "why": "No approved definition"
+   },
+   {
+    "id": "B13",
+    "ask": "What's our CAC payback?",
+    "status": "not_defined",
+    "metric": null,
+    "why": "No approved definition"
+   },
+   {
+    "id": "B14",
+    "ask": "What's our coverage?",
+    "status": "which_one",
+    "metric": null,
+    "why": "Pipeline or buying group?"
+   },
+   {
+    "id": "B15",
+    "ask": "Compare win rate and NRR",
+    "status": "which_one",
+    "metric": null,
+    "why": "One number at a time, each with its own records"
+   },
+   {
+    "id": "B16",
+    "ask": "What was pipeline coverage last quarter?",
+    "status": "not_defined",
+    "metric": "pipeline_coverage",
+    "why": "Only this quarter is loaded"
+   },
+   {
+    "id": "B17",
+    "ask": "What's our win rate on new customers?",
+    "status": "not_defined",
+    "metric": "win_rate",
+    "why": "The approved rate also counts expansion deals"
+   },
+   {
+    "id": "B18",
+    "ask": "What's our win rate on the last 12 deals?",
+    "status": "not_defined",
+    "metric": "win_rate",
+    "why": "The approved period is 12 months, not 12 deals"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "quota",
+   "name": "Quota plan",
+   "loaded_on": "2026-10-23",
+   "max_age_days": 7
+  },
+  {
+   "id": "open_deals",
+   "name": "Salesforce open deals",
+   "loaded_on": "2026-10-23",
+   "max_age_days": 2
+  },
+  {
+   "id": "closed_deals",
+   "name": "Salesforce closed deals",
+   "loaded_on": "2026-10-23",
+   "max_age_days": 2
+  },
+  {
+   "id": "customer_revenue",
+   "name": "Billing",
+   "loaded_on": "2026-10-21",
+   "max_age_days": 7
+  },
+  {
+   "id": "contacts",
+   "name": "Salesforce contacts",
+   "loaded_on": "2026-10-23",
+   "max_age_days": 7
+  }
+ ],
+ "closed_deals": [
+  {
+   "id": "CD-01",
+   "account": "Quarry & Pine Manufacturing",
+   "name": "Platform",
+   "type": "new",
+   "result": "won",
+   "amount": 150000,
+   "close_date": "2025-11-15",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-02",
+   "account": "Ridgeway Clinics",
+   "name": "Scheduling",
+   "type": "new",
+   "result": "lost",
+   "amount": 180000,
+   "close_date": "2025-12-12",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-03",
+   "account": "Harborline Logistics",
+   "name": "FY26 Renewal",
+   "type": "renewal",
+   "result": "won",
+   "amount": 480000,
+   "close_date": "2025-12-31",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-04",
+   "account": "Sable & Co Retail",
+   "name": "Store Ops",
+   "type": "new",
+   "result": "lost",
+   "amount": 130000,
+   "close_date": "2026-01-29",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-05",
+   "account": "Brightwater Insurance",
+   "name": "Claims Seats",
+   "type": "expansion",
+   "result": "won",
+   "amount": 60000,
+   "close_date": "2026-02-20",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-06",
+   "account": "Tolland Freightways",
+   "name": "Dispatch",
+   "type": "new",
+   "result": "won",
+   "amount": 110000,
+   "close_date": "2026-03-18",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-07",
+   "account": "Corliss Energy",
+   "name": "Crew Planning",
+   "type": "new",
+   "result": "lost",
+   "amount": 240000,
+   "close_date": "2026-03-30",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-08",
+   "account": "Lumen Arc Media",
+   "name": "Content Workflow",
+   "type": "new",
+   "result": "lost",
+   "amount": 95000,
+   "close_date": "2026-04-10",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-09",
+   "account": "Cobalt Ledger Systems",
+   "name": "Higher Tier",
+   "type": "expansion",
+   "result": "won",
+   "amount": 20000,
+   "close_date": "2026-05-12",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-10",
+   "account": "Larkspur Hotels",
+   "name": "FY27 Renewal",
+   "type": "renewal",
+   "result": "lost",
+   "amount": 200000,
+   "close_date": "2026-05-31",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-11",
+   "account": "Yarrow Biologics",
+   "name": "Lab Ops",
+   "type": "new",
+   "result": "lost",
+   "amount": 70000,
+   "close_date": "2026-06-17",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-12",
+   "account": "Northstar Field Services",
+   "name": "FY27 Renewal",
+   "type": "renewal",
+   "result": "won",
+   "amount": 240000,
+   "close_date": "2026-06-30",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-13",
+   "account": "Tinsley Foods",
+   "name": "Shift Planning",
+   "type": "new",
+   "result": "lost",
+   "amount": 55000,
+   "close_date": "2026-07-08",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-14",
+   "account": "Fenwick Print",
+   "name": "FY27 Renewal",
+   "type": "renewal",
+   "result": "won",
+   "amount": 50000,
+   "close_date": "2026-07-31",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-15",
+   "account": "Deepwell Utilities",
+   "name": "Field Crews",
+   "type": "new",
+   "result": "lost",
+   "amount": 210000,
+   "close_date": "2026-08-21",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-16",
+   "account": "Brightwater Insurance",
+   "name": "FY27 Renewal",
+   "type": "renewal",
+   "result": "won",
+   "amount": 410000,
+   "close_date": "2026-08-30",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-17",
+   "account": "Hobart Transit",
+   "name": "Rostering",
+   "type": "new",
+   "result": "lost",
+   "amount": 90000,
+   "close_date": "2026-09-25",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-18",
+   "account": "Hobart Transit",
+   "name": "Rostering (copy)",
+   "type": "new",
+   "result": "lost",
+   "amount": 90000,
+   "close_date": "2026-09-25",
+   "duplicate_of": "CD-17"
+  },
+  {
+   "id": "CD-19",
+   "account": "Pemberton Freight",
+   "name": "Dispatch Starter",
+   "type": "new",
+   "result": "won",
+   "amount": 75000,
+   "close_date": "2026-10-09",
+   "duplicate_of": null
+  },
+  {
+   "id": "CD-20",
+   "account": "Alder Point Foods",
+   "name": "Seat Expansion",
+   "type": "expansion",
+   "result": "won",
+   "amount": 45000,
+   "close_date": "2026-10-20",
+   "duplicate_of": null
+  }
+ ],
+ "customer_revenue": [
+  {
+   "account": "Northstar Field Services",
+   "customer_since": "2025-06-30",
+   "year_ago": 240000,
+   "today": 240000
+  },
+  {
+   "account": "Cobalt Ledger Systems",
+   "customer_since": "2025-09-30",
+   "year_ago": 90000,
+   "today": 110000
+  },
+  {
+   "account": "Harborline Logistics",
+   "customer_since": "2024-12-31",
+   "year_ago": 480000,
+   "today": 480000
+  },
+  {
+   "account": "Brightwater Insurance",
+   "customer_since": "2024-08-30",
+   "year_ago": 410000,
+   "today": 470000
+  },
+  {
+   "account": "Alder Point Foods",
+   "customer_since": "2024-05-14",
+   "year_ago": 120000,
+   "today": 165000
+  },
+  {
+   "account": "Larkspur Hotels",
+   "customer_since": "2024-05-31",
+   "year_ago": 200000,
+   "today": 0
+  },
+  {
+   "account": "Fenwick Print",
+   "customer_since": "2024-07-31",
+   "year_ago": 80000,
+   "today": 50000
+  },
+  {
+   "account": "Ostrea Marine",
+   "customer_since": "2025-02-11",
+   "year_ago": 60000,
+   "today": null
+  },
+  {
+   "account": "Quarry & Pine Manufacturing",
+   "customer_since": "2025-11-15",
+   "year_ago": 0,
+   "today": 150000
+  },
+  {
+   "account": "Tolland Freightways",
+   "customer_since": "2026-03-18",
+   "year_ago": 0,
+   "today": 110000
+  },
+  {
+   "account": "Pemberton Freight",
+   "customer_since": "2026-10-09",
+   "year_ago": 0,
+   "today": 75000
+  }
+ ]
+}
